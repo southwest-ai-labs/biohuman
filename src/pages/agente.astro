@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TrainingApp from '../components/TrainingApp.svelte';
+export const prerender = true;
+---
+
+<Layout title="Agente y Datos — BioHuman">
+  <TrainingApp page="agent" client:load />
+</Layout>

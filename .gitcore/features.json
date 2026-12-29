@@ -1,0 +1,1262 @@
+{
+ "schema_version": "3.0",
+ "metadata": {
+  "project_id": "biohuman",
+  "project_name": "BioHuman",
+  "repo": "iberi22/biohuman",
+  "branch": "feat/biohuman-calisthenics-strava",
+  "base_commit": "5846abdefcbc1b94bf583bbe8d0d22fc68cb5394",
+  "last_updated": "2026-12-18",
+  "stack": "Astro 7 + Svelte 5 + @swal/ui + vite-pwa + Cloudflare Pages (offline-first)",
+  "overall_progress_pct_note": "Mean of scoped ledger entries, including isolated optional modules and historical task entries; not a claim of production readiness. Local verification and external activation are separate. implemented_in normalized to canonical scanner comma-string.",
+  "verified_facts": {
+   "unit_integration_tests": {
+    "files_count": 60,
+    "tests_count": 860,
+    "passed": 860,
+    "failed": 0,
+    "command": "xavier exec \"./node_modules/.bin/vitest run --maxWorkers=2\""
+   },
+   "browser_tests": {
+    "tests_count": 13,
+    "passed": 13,
+    "failed": 0,
+    "browser": "system Chromium",
+    "command": "xavier exec \"pnpm run test:e2e\""
+   },
+   "build": "Passed, Astro 0 errors / 0 warnings (2 hints)",
+   "type_check": "Passed, tsc --noEmit",
+   "production_release": {
+    "branch_deployed": true,
+    "strava_configured": false,
+    "physical_iphone_safari_tested": false,
+    "real_strava_oauth_tested": false,
+    "url": "https://biohuman.swal.network",
+    "worker": "biohuman",
+    "version_id": "f3751cc5-4425-436e-9476-38aaf50df1ac",
+    "deployment_id": "c4143cd2-ec5f-4e87-9f62-e7e48e7dcdc5",
+    "deployed_at": "2026-11-03T15:49:05.573387Z",
+    "public_http_routes_passed": 11,
+    "public_browser_console_errors": 0
+   },
+   "historical_main_ci": {
+    "run_id": 40584539130,
+    "date": "2026-10-27",
+    "conclusion": "success"
+   },
+   "draft_prs_not_merged": [
+    12,
+    13,
+    41
+   ],
+   "deployment_evidence": "docs/DEPLOYMENT.md",
+   "wave1_plan": {
+    "profile_meta": "training-profile",
+    "program_store": "programs",
+    "off_catalogue_meta": "skill-measures",
+    "owner_acceptance_pending": true,
+    "physical_ios_android_tested": false
+   },
+   "wave2_community": {
+    "threat_model": "docs/plans/wave2-threat-model.md",
+    "ui_audit": "docs/SWAL_UI_AUDIT.md",
+    "separate_database": "biohuman-community-v1",
+    "outbound_calls_asserted_zero": true,
+    "human_threat_model_review": "pending",
+    "visual_review": "pending (vision model unavailable)",
+    "transport": "not implemented (Wave 3 gate)"
+   },
+   "feature_reality_audit": {
+    "date": "2026-11-04",
+    "feature_count": 40,
+    "claimed_pct": 82.1,
+    "heuristic_real_pct": 76.4,
+    "avg_gap_pct": 5.8,
+    "ok": 20,
+    "gap": 20,
+    "stale": 0,
+    "without_tests": 1,
+    "caveats": 1,
+    "command": "xavier exec \"xavier verify features\"",
+    "note": "Heuristic inventory score; does not establish production readiness or owner acceptance. Scanner output identified project as Unknown but parsed all 40 features."
+   },
+   "strava_production_check": {
+    "date": "2026-11-04",
+    "http_status": 200,
+    "endpoint": "https://biohuman.swal.network/api/strava/status",
+    "configured": false,
+    "connected": false,
+    "cache_control": "no-store",
+    "cloudflare_worker_secrets": [],
+    "cloudflare_d1_databases_checked": 9,
+    "biohuman_strava_d1_found": false,
+    "hermes_secret_sources": {
+     "hermes_env_strava_keys": false,
+     "bitwarden_enabled": false,
+     "onepassword_enabled": false
+    },
+    "note": "Read-only checks; secret values were never requested or printed. No production credential or database was created."
+   }
+  },
+  "summary_counts": {
+   "total_features": 40,
+   "implemented": 17,
+   "partial": 23,
+   "in_progress": 0,
+   "planned": 10,
+   "launch_blockers": 1,
+   "total": 56
+  },
+  "overall_progress_pct": 82.1,
+  "updated": "2026-12-18",
+  "architecture_track": "biohuman-agentic-v2-portable",
+  "phase_status": "F8_MULTIMODAL_AGENTIC_COMPLETE",
+  "total_features": 56
+ },
+ "features": [
+  {
+   "id": "FEAT-001",
+   "name": "Biblioteca de ejercicios y buscador multilingüe",
+   "description": "Catálogo completo de 302 ejercicios con búsqueda sin acentos en español e inglés, filtros combinados por grupo muscular, equipo y tipo de ejercicio, y paginación progresiva de 24 elementos.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/components/LibraryList.svelte, src/lib/domain/catalogue.ts, src/pages/index.astro, src/data/exercises.json",
+   "tests": [
+    "src/components/LibraryList.test.ts",
+    "src/lib/domain/catalogue.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "50 tests unitarios pasando (5 en LibraryList.test.ts, 45 en catalogue.test.ts). Búsqueda normalizada y filtros verificados.",
+   "launch_blocker": false,
+   "notes": "50 tests unitarios pasando (5 en LibraryList.test.ts, 45 en catalogue.test.ts). Búsqueda normalizada y filtros verificados.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-002",
+   "name": "Detalle de ejercicio e ilustración SVG animada",
+   "description": "302 rutas estáticas prerenderizadas por slug con siluetas SVG de 3 fotogramas (906 SVGs locales), currentColor temático y respeto estricto a prefers-reduced-motion.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/pages/biblioteca/[slug].astro, src/components/ExerciseArt.svelte, scripts/vendor-exercises.mjs",
+   "tests": [
+    "src/lib/domain/catalogue.test.ts",
+    "tests/e2e/training.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "45 tests unitarios de catálogo pasando. 302 slugs estáticos validados en build; animación condicional por media query.",
+   "launch_blocker": false,
+   "notes": "45 tests unitarios de catálogo pasando. 302 slugs estáticos validados en build; animación condicional por media query.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-003",
+   "name": "Gestión de rutinas y plantillas predeterminadas",
+   "description": "Editor interactivo de rutinas con reordenación, metas configurables (series, repeticiones, peso, descanso) y 3 plantillas base (Full body principiante, Push/Pull/Legs, Movilidad 15 min).",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/components/TrainingApp.svelte, src/lib/session.ts, src/lib/store/app.ts",
+   "tests": [
+    "src/lib/session.test.ts",
+    "src/lib/store/app.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Canonical v2 editor is live, saves routines with optimistic updatedAt checks; explicit calisthenics templates. Existing draft PR #12 was not merged; its functional extraction was implemented directly.",
+   "launch_blocker": false,
+   "notes": "Canonical v2 editor is live, saves routines with optimistic updatedAt checks; explicit calisthenics templates. Existing draft PR #12 was not merged; its functional extraction was implemented directly.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-004",
+   "name": "Ejecución de sesión de entrenamiento y temporizador de descanso",
+   "description": "Flujo activo de entrenamiento por series con soporte multimodular (peso/reps, reps simples, duración, distancia/duración), deadline persistente de descanso y supervivencia tras recarga.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/components/TrainingApp.svelte, src/lib/session.ts, src/lib/store/repo.ts",
+   "tests": [
+    "src/lib/session.test.ts",
+    "src/lib/store/repo.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Live v2 runner persists notes/effort, corrects/deletes sets, cancels with undo, and revision-checks atomic finish. E2E covers reload, conflicts and legacy assistance. Advanced side/drop/cluster correction is explicitly rejected to preserve data.",
+   "launch_blocker": false,
+   "notes": "Live v2 runner persists notes/effort, corrects/deletes sets, cancels with undo, and revision-checks atomic finish. E2E covers reload, conflicts and legacy assistance. Advanced side/drop/cluster correction is explicitly rejected to preserve data.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-005",
+   "name": "Partición de sesiones y emparejamiento de superseries",
+   "description": "Partición algorítmica de sesiones por rutina en orden de aparición y emparejamiento adyacente de ejercicios en unidades de superseries sin mutar las fuentes.",
+   "status": "partial",
+   "progress_pct": 50,
+   "implemented_in": "src/lib/domain/session-sections.ts",
+   "tests": [
+    "src/lib/domain/session-sections.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Tested pure session-section/superset algorithms remain isolated from the current UI. Not a delivered supersets workflow.",
+   "launch_blocker": false,
+   "notes": "Tested pure session-section/superset algorithms remain isolated from the current UI. Not a delivered supersets workflow.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-006",
+   "name": "Escalas de esfuerzo subjetivo (RPE / RIR) y bandas cromáticas",
+   "description": "Registro de esfuerzo percibido en escalas simétricas RPE y RIR con bandas de color dinámicas continuas (verde a carmesí), etiquetado por perfil y fallback limpio para series no calificadas.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/domain/effort.ts, src/lib/domain/session-effort.ts, src/lib/training.ts, src/lib/store/app.ts, src/lib/store/validate.ts, src/components/TrainingApp.svelte, src/components/EffortProgress.svelte",
+   "tests": [
+    "src/lib/domain/effort.test.ts",
+    "src/lib/domain/session-effort.test.ts",
+    "src/lib/session.test.ts",
+    "tests/e2e/reliability.spec.ts",
+    "tests/e2e/training.spec.ts"
+   ],
+   "last_tested": "2026-11-04",
+   "verified_by": "xavier exec \"pnpm test\"; xavier exec \"pnpm run test:e2e\"; xavier exec \"./node_modules/.bin/astro check && ./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/astro build\"",
+   "evidence_note": "RIR/RPE entry, theme-aware color bands and local history summary are connected. Preferred scale persists in profile settings and defaults/migrates safely to RIR. Summary combines scales in RIR, reports coverage, gates averages on five rated sets and displays a labeled distribution. Effort analytics projection excludes notes, subject identity and exercise names. Implementation verified locally; owner/device and screen-reader acceptance remain pending at the Wave 1 release gate.",
+   "launch_blocker": false,
+   "notes": "RIR/RPE entry, theme-aware color bands and local history summary are connected. Preferred scale persists in profile settings and defaults/migrates safely to RIR. Summary combines scales in RIR, reports coverage, gates averages on five rated sets and displays a labeled distribution. Effort analytics projection excludes notes, subject identity and exercise names. Implementation verified locally; owner/device and screen-reader acceptance remain pending at the Wave 1 release gate.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-007",
+   "name": "Historial de entrenamientos y analíticas de volumen",
+   "description": "Registro histórico persistente, seguimiento de récords personales (PRs), cálculo de volumen externo por ejercicio en gráficos SVG y volumen semanal agrupado por lunes UTC.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/components/TrainingApp.svelte, src/components/CalisthenicsProgress.svelte, src/lib/calisthenics.ts",
+   "tests": [
+    "src/lib/calisthenics.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Canonical history tolerates missing energy and unknown references; own-record calisthenics metrics, goals, bodyweight trends, correction/delete/undo are wired. No Strava data enters analytics.",
+   "launch_blocker": false,
+   "notes": "Canonical history tolerates missing energy and unknown references; own-record calisthenics metrics, goals, bodyweight trends, correction/delete/undo are wired. No Strava data enters analytics.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-008",
+   "name": "Estimación de 1RM y calculadora de discos para barra",
+   "description": "Algoritmos de estimación de repetición máxima (1RM) (Epley, Brzycki, Lander, etc.) y algoritmo codicioso de carga de discos olímpicos con descuento del peso propio de la barra.",
+   "status": "partial",
+   "progress_pct": 50,
+   "implemented_in": "src/lib/domain/onerm.ts, src/lib/domain/plates.ts, src/lib/domain/bar.ts",
+   "tests": [
+    "src/lib/domain/onerm.test.ts",
+    "src/lib/domain/plates.test.ts",
+    "src/lib/domain/bar.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Pure tested algorithms exist; no live 1RM/plate calculator screen.",
+   "launch_blocker": false,
+   "notes": "Pure tested algorithms exist; no live 1RM/plate calculator screen.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-009",
+   "name": "Motor de progresión y validación de rangos de repeticiones",
+   "description": "Recomendaciones algorítmicas de sobrecarga progresiva basadas en historial previo, parseo estricto y validación de rangos de repeticiones objetivo.",
+   "status": "partial",
+   "progress_pct": 75,
+   "implemented_in": "src/lib/domain/progression.ts, src/lib/calisthenics.ts, src/components/CalisthenicsProgress.svelte",
+   "tests": [
+    "src/lib/calisthenics.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Explicitly accepted rep/time progression suggestions are connected. Advanced load/deload policies remain isolated.",
+   "launch_blocker": false,
+   "notes": "Explicitly accepted rep/time progression suggestions are connected. Advanced load/deload policies remain isolated.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-010",
+   "name": "Estimación energética MET (Adult Compendium 2024)",
+   "description": "Cálculo de gasto calórico basado en la tabla oficial 2024 Adult Compendium (código 02054: 3.5, 02056: 3.0, 02101: 2.3), tiempo transcurrido con descansos y masa corporal del usuario en kg.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/training.ts, docs/MET.md",
+   "tests": [
+    "src/lib/training.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Fórmula MET probada en training.test.ts; etiquetada como met-estimate en el contrato de exportación.",
+   "launch_blocker": false,
+   "notes": "Fórmula MET probada en training.test.ts; etiquetada como met-estimate en el contrato de exportación.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-011",
+   "name": "Intercambio de datos de salud y deep link OrionHealth",
+   "description": "Exportación e importación de archivos estándar `.swalhealth.json` (contrato SWAL v1), deduplicación por ULID, adopción de sujeto seudónimo y deep link URI `orionhealth://import?p=...` (<8KB base64url/gzip).",
+   "status": "partial",
+   "progress_pct": 95,
+   "implemented_in": "src/pages/intercambio.astro, src/components/TrainingApp.svelte, src/lib/training.ts, docs/CONTRACT.md",
+   "tests": [
+    "src/lib/healthTransport.test.ts",
+    "src/lib/training.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Portable contract import/export and OrionHealth link implemented; v1 contract is intentionally lossy for assistance/custom/advanced fields. Full backup is separate. Actual OrionHealth receiver remains unverified.",
+   "launch_blocker": false,
+   "notes": "Portable contract import/export and OrionHealth link implemented; v1 contract is intentionally lossy for assistance/custom/advanced fields. Full backup is separate. Actual OrionHealth receiver remains unverified.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-012",
+   "name": "Gestión de perfil dietario consentido",
+   "description": "Ingesta de esquemas `swal.health/v1/dietary-profile` emitidos por OrionHealth bajo diálogo de consentimiento previo, visualización de alérgenos/dietas, control TTL y borrado manual.",
+   "status": "partial",
+   "progress_pct": 75,
+   "implemented_in": "src/pages/intercambio.astro, src/components/TrainingApp.svelte, src/lib/repository.ts",
+   "tests": [
+    "src/lib/training.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Explicit profile consent and subject validation wired. No live OrionHealth roundtrip or nutrition recommendations claimed.",
+   "launch_blocker": false,
+   "notes": "Explicit profile consent and subject validation wired. No live OrionHealth roundtrip or nutrition recommendations claimed.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-013",
+   "name": "Almacenamiento local-first e IndexedDB sin fuga remota",
+   "description": "Capa de persistencia basada en IndexedDB (`idb`) para todas las entidades locales (rutinas, sesiones, perfil, ajustes). Sin fallback silencioso a memoria y sin replicación remota no solicitada.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/store/db.ts, src/lib/store/app.ts, src/lib/store/repo.ts, src/lib/store/migrate.ts",
+   "tests": [
+    "src/lib/store/db.test.ts",
+    "src/lib/store/migrate.test.ts",
+    "src/lib/store/app.test.ts",
+    "src/lib/store/repo.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "The UI exclusively uses canonical v2 per-record stores. Transactional v1 migration, persistent revision clock, atomic finish/import/restore and cross-tab conflicts are tested. Legacy template adapters are not health writers.",
+   "launch_blocker": false,
+   "notes": "The UI exclusively uses canonical v2 per-record stores. Transactional v1 migration, persistent revision clock, atomic finish/import/restore and cross-tab conflicts are tested. Legacy template adapters are not health writers.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-014",
+   "name": "PWA offline-first y precaching de assets",
+   "description": "Configuración PWA con vite-plugin-pwa, Service Worker con actualización automática, precaching de rutas prerenderizadas y estrategia CacheFirst para 906 ilustraciones SVG.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "astro.config.mjs, public/manifest.json, src/layouts/Layout.astro",
+   "tests": [
+    "src/wrangler.test.ts",
+    "tests/e2e/training.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Generated Service Worker precaches pages/assets; existing browser E2E confirms history navigation offline. API routes excluded; art cache max1200. Physical iPhone/Safari not tested.",
+   "launch_blocker": false,
+   "notes": "Generated Service Worker precaches pages/assets; existing browser E2E confirms history navigation offline. API routes excluded; art cache max1200. Physical iPhone/Safari not tested.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-015",
+   "name": "Ajustes de usuario, temas e internacionalización (i18n)",
+   "description": "Panel de configuración para tema (claro/oscuro/sistema con tokens Bone Warm Minimalist), unidades de medida (kg/lb), idioma (español/inglés) y masa corporal para cálculos MET.",
+   "status": "partial",
+   "progress_pct": 95,
+   "implemented_in": "src/pages/ajustes.astro, src/components/TrainingApp.svelte, src/lib/domain/format.ts, src/lib/domain/tabbar.ts",
+   "tests": [
+    "src/lib/domain/format.test.ts",
+    "src/lib/domain/tabbar.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Theme/units/language/timezone and dated bodyweight entry wired. Chromium desktop/mobile checked; full translations and physical-device compatibility still require acceptance.",
+   "launch_blocker": false,
+   "notes": "Theme/units/language/timezone and dated bodyweight entry wired. Chromium desktop/mobile checked; full translations and physical-device compatibility still require acceptance.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-016",
+   "name": "Página de créditos, procedencia y licencias",
+   "description": "Página pública de atribución y licencias para ilustraciones de Bryl Lim Everkinetic (CC BY-SA 4.0), código MIT, fuentes MET Adult Compendium 2024 e iconografía Lucide (ISC).",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/pages/creditos.astro, src/components/TrainingApp.svelte, LICENSES.md, NOTICE.md",
+   "tests": [
+    "src/wrangler.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Ruta estática prerenderizada en build con enlaces a licencias locales (/exercises/LICENSE-ASSETS, ATTRIBUTION.md) verificada.",
+   "launch_blocker": false,
+   "notes": "Ruta estática prerenderizada en build con enlaces a licencias locales (/exercises/LICENSE-ASSETS, ATTRIBUTION.md) verificada.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-017",
+   "name": "Guardrail de seguridad para cambios de rutina por Coach/AI",
+   "description": "Validador estricto de propuestas de cambios de rutina generadas por agentes/coach (máximo 25 cambios, tipos permitidos, bloqueo de prototype pollution, parámetro `why` obligatorio).",
+   "status": "partial",
+   "progress_pct": 50,
+   "implemented_in": "src/lib/coach/validate-change.ts",
+   "tests": [
+    "src/lib/coach/validate-change.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Validator tested independently; no live AI coach integration.",
+   "launch_blocker": false,
+   "notes": "Validator tested independently; no live AI coach integration. 2026-12-18 (F1): Se unifica bajo ActionRegistry + biohuman/agent-plan-v1 (ADR-001). Implementación en F2.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-018",
+   "name": "Frontera E2EE para respaldo en nube (@swal/vault)",
+   "description": "Arquitectura de respaldo con reparto de secreto Shamir (umbral 2 de 3: dispositivo x=1, recuperación x=2, KV x=3; R2 solo conserva ciphertext sin shares). La nube no puede descifrar sin el dispositivo.",
+   "status": "partial",
+   "progress_pct": 50,
+   "implemented_in": "src/lib/cloudflareVaultAdapter.ts",
+   "tests": [
+    "src/lib/e2eeCloudBoundary.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Cloud adapter crypto boundary remains independently tested only. No cloud backup resources or user recovery workflow provisioned. Local encrypted full backup is FEAT-029.",
+   "launch_blocker": false,
+   "notes": "Cloud adapter crypto boundary remains independently tested only. No cloud backup resources or user recovery workflow provisioned. Local encrypted full backup is FEAT-029.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-019",
+   "name": "Integración de dominio agéntico y memoria cognitiva Xavier",
+   "description": "Capa agéntica que coordina registros de dominio con memoria Xavier y salas de eventos Mesh, con aislamiento estricto por appId e instance_id.",
+   "status": "partial",
+   "progress_pct": 25,
+   "implemented_in": "src/lib/agentDomain.ts, src/lib/xavier.ts, src/lib/xavierSync.ts, src/lib/mesh.ts",
+   "tests": [
+    "src/lib/agentDomain.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Template Xavier/mesh helpers remain isolated; not used for health sync. Strava data must never enter them.",
+   "launch_blocker": false,
+   "notes": "Template Xavier/mesh helpers remain isolated; not used for health sync. Strava data must never enter them. 2026-12-18 (F1): Integrado como Tier 0 (offload Xavier/Mesh) en CapabilityRouter (ADR-002).",
+   "passes": true
+  },
+  {
+   "id": "FEAT-020",
+   "name": "Despliegue local-first sin bindings remotos de salud en la ruta crítica",
+   "description": "Worker SSR con assets prerenderizados; ASSETS/IMAGES son bindings del build, no almacenamiento remoto de entrenamientos. Strava es una integración opcional separada.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "wrangler.toml, src/wrangler.test.ts, astro.config.mjs",
+   "tests": [
+    "src/wrangler.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Offline training has no remote health binding. Worker build includes ASSETS/IMAGES. Optional STRAVA_DB holds credentials/publication metadata only and is not provisioned in base config.",
+   "launch_blocker": false,
+   "notes": "Offline training has no remote health binding. Worker build includes ASSETS/IMAGES. Optional STRAVA_DB holds credentials/publication metadata only and is not provisioned in base config.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-021",
+   "name": "Motor de UI agéntica (AUI) y renderizado dinámico",
+   "description": "Especificación JSON de interfaces generadas por agentes, validación estricta de componentes permitidos y bloqueo de claves reservadas (lockedKeys).",
+   "status": "partial",
+   "progress_pct": 50,
+   "implemented_in": "src/lib/aui.ts, src/components/AuiRenderer.svelte",
+   "tests": [
+    "src/lib/aui.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "AUI validator/renderer exist and are tested; not connected to training UI.",
+   "launch_blocker": false,
+   "notes": "AUI validator/renderer exist and are tested; not connected to training UI. 2026-12-18 (F1): Evoluciona a <AgentBar/> + <ProposalDiffCard/> sobre @swal/ui Bone (REDESIGN_AGENTIC_UX.md).",
+   "passes": true
+  },
+  {
+   "id": "FEAT-022",
+   "name": "Scaffold de facturación y CreditMeter (A eliminar)",
+   "description": "Scaffold heredado del template para planes, medidor de crédito y Workers AI con recargo del 20%. Planificado para ser eliminado por sesión Jules S0-8 en favor del tiering global SWAL.",
+   "status": "deprecated",
+   "progress_pct": 75,
+   "implemented_in": "src/lib/billing.ts, src/lib/llm.ts",
+   "tests": [
+    "src/lib/billing.test.ts",
+    "src/lib/llmBilling.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Earlier removals eliminated unused AI endpoint and badge components. Legacy billing/LLM library scaffolds remain isolated; no app billing enabled.",
+   "launch_blocker": false,
+   "notes": "Earlier removals eliminated unused AI endpoint and badge components. Legacy billing/LLM library scaffolds remain isolated; no app billing enabled. 2026-12-18 (F1): Confirmado para eliminación total al inicio de F2 (decisión owner: cero monetización en BioHuman). 2026-12-18 (F2): Residuos de facturación eliminados (billing.ts, worker-ai.example.ts, PLAN_AUI_BILLING_20PCT.md, bloque billing en llm.ts/domain.config.ts).",
+   "passes": true
+  },
+  {
+   "id": "FEAT-023",
+   "name": "Métricas corporales y seguimiento real de calistenia",
+   "description": "Pesajes fechados con tendencia semanal, repeticiones, lastre, asistencia e isométricos con métricas separadas y zona horaria configurable.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/calisthenics.ts, src/components/CalisthenicsProgress.svelte, src/components/TrainingApp.svelte",
+   "tests": [
+    "src/lib/calisthenics.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Dated bodyweight measurements and weekly trend are live; reps, external load, explicit assistance, and isometric metrics are separate. No invented effective-body-mass intensity calculation.",
+   "launch_blocker": false,
+   "notes": "Dated bodyweight measurements and weekly trend are live; reps, external load, explicit assistance, and isometric metrics are separate. No invented effective-body-mass intensity calculation.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-024",
+   "name": "Despliegue público en producción (biohuman.swal.network)",
+   "description": "Despliegue accesible en el subdominio biohuman.swal.network en Cloudflare Pages con DNS y certificados SSL activos.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": ".github/workflows/deploy.yml, wrangler.toml",
+   "tests": [
+    "docs/DEPLOYMENT.md"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Cloudflare deployment API, public curl HTTP checks and Chromium browser smoke",
+   "evidence_note": "New v2/calistenics release publicly deployed at biohuman.swal.network on 2026-11-03 via existing Hermes Cloudflare credential. Worker version f3751cc5-4425-436e-9476-38aaf50df1ac at100% traffic; 11 HTTP routes and real Chromium smoke passed.",
+   "launch_blocker": false,
+   "notes": "New v2/calistenics release publicly deployed at biohuman.swal.network on 2026-11-03 via existing Hermes Cloudflare credential. Worker version f3751cc5-4425-436e-9476-38aaf50df1ac at100% traffic; 11 HTTP routes and real Chromium smoke passed.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-025",
+   "name": "Integración Continua (CI) en rama main",
+   "description": "Pipeline automatizado en GitHub Actions ejecutando pruebas unitarias, comprobación de tipos y verificación de contratos en cada push a main.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": ".github/workflows/ci.yml",
+   "tests": [],
+   "last_tested": "2026-11-03",
+   "verified_by": "gh run list -R iberi22/biohuman --branch main --limit 5",
+   "evidence_note": "CI configuration and prior main run40584539130 were verified. New branch local gates pass; branch has not been pushed, so no new remote CI run is claimed.",
+   "launch_blocker": false,
+   "notes": "CI configuration and prior main run40584539130 were verified. New branch local gates pass; branch has not been pushed, so no new remote CI run is claimed.",
+   "passes": false
+  },
+  {
+   "id": "FEAT-026",
+   "name": "Suite de humo E2E (tester-army / e2e smoke)",
+   "description": "Batería automatizada de pruebas end-to-end multi-dispositivo y multi-rol para validación de humo pre-lanzamiento.",
+   "status": "partial",
+   "progress_pct": 90,
+   "implemented_in": "tests/e2e/training.spec.ts, tests/e2e/ghost-buttons.spec.ts",
+   "tests": [
+    "tests/e2e/training.spec.ts",
+    "tests/e2e/ghost-buttons.spec.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "10 Playwright Chromium E2E journeys pass, including legacy migration, offline, encrypted recovery, cross-tab conflicts and mock Strava isolation. Physical devices, live account, real D1 and tester-army browser execution remain pending.",
+   "launch_blocker": false,
+   "notes": "10 Playwright Chromium E2E journeys pass, including legacy migration, offline, encrypted recovery, cross-tab conflicts and mock Strava isolation. Physical devices, live account, real D1 and tester-army browser execution remain pending.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-027",
+   "name": "Validación y edición de rutinas mediante funciones puras",
+   "description": "Pull request draft #12: extracción de lógica de validación de rutinas desde TrainingApp.svelte a funciones puras validateRoutine, moveExercise y removeExercise en src/lib/training.ts.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/session.ts, src/components/TrainingApp.svelte",
+   "tests": [
+    "src/lib/session.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Functional routine validation/move/remove extraction implemented in session.ts and used by live UI. Historical draft PR #12 was not merged.",
+   "launch_blocker": false,
+   "notes": "Functional routine validation/move/remove extraction implemented in session.ts and used by live UI. Historical draft PR #12 was not merged.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-028",
+   "name": "Deduplicación y adopción de sujeto en importación de salud",
+   "description": "Pull request draft #13: extracción de lógica de deduplicación de sesiones por ULID a mergeSessionsByUlid con suite de pruebas dedicada en src/lib/healthFile.test.ts.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/store/app.ts, src/lib/session.ts, src/components/TrainingApp.svelte",
+   "tests": [
+    "src/lib/store/app.test.ts",
+    "src/lib/session.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "xavier exec \"pnpm exec vitest run --maxWorkers=2\"; xavier exec \"pnpm run build\"; xavier exec \"pnpm run test:e2e\"",
+   "evidence_note": "Canonical transactional import deduplication wired in store/app.ts; existing IDs win to preserve rich v2 fields. Foreign-subject adoption is explicit and atomic. Historical PR #13 was not merged.",
+   "launch_blocker": false,
+   "notes": "Canonical transactional import deduplication wired in store/app.ts; existing IDs win to preserve rich v2 fields. Foreign-subject adoption is explicit and atomic. Historical PR #13 was not merged.",
+   "passes": true
+  },
+  {
+   "id": "FEAT-029",
+   "name": "Copia completa cifrada y restauración atómica",
+   "description": "Password-based local encrypted backup, strict canonical validation before atomic replacement, preserved active revision clock and full health metadata; no Strava/credential data. 8MiB plaintext maximum.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/backup.ts, src/lib/store/validate.ts, src/components/TrainingApp.svelte",
+   "tests": [
+    "src/lib/backup.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/build/Chromium E2E; see docs/VERIFICATION.md",
+   "evidence_note": "Password-based local encrypted backup, strict canonical validation before atomic replacement, preserved active revision clock and full health metadata; no Strava/credential data. 8MiB plaintext maximum.",
+   "notes": "Password-based local encrypted backup, strict canonical validation before atomic replacement, preserved active revision clock and full health metadata; no Strava/credential data. 8MiB plaintext maximum.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-030",
+   "name": "Fuerza, habilidades, metas y propuestas de progresión",
+   "description": "Own-record metrics and explicit strength/skill templates, goals, previous sets, bodyweight trends and consented progression. Catalogue has handstand push-ups, not free handstand balance.",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "src/lib/calisthenics.ts, src/components/CalisthenicsProgress.svelte",
+   "tests": [
+    "src/lib/calisthenics.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/build/Chromium E2E; see docs/VERIFICATION.md",
+   "evidence_note": "Own-record metrics and explicit strength/skill templates, goals, previous sets, bodyweight trends and consented progression. Catalogue has handstand push-ups, not free handstand balance.",
+   "notes": "Own-record metrics and explicit strength/skill templates, goals, previous sets, bodyweight trends and consented progression. Catalogue has handstand push-ups, not free handstand balance.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-031",
+   "name": "Integración web segura de Strava",
+   "description": "OAuth, encrypted credentials, guarded rotation, transient isolated activities, explicit publication with dedup/reconciliation, disconnect and revocation webhook implemented and tested locally. Actual D1, secrets, subscription and real account OAuth/publication are not configured or verified.",
+   "status": "partial",
+   "progress_pct": 75,
+   "implemented_in": "src/lib/strava/server.ts, src/lib/strava/security.ts, src/pages/api/strava/[action].ts, src/components/StravaPanel.svelte, migrations/strava-0001.sql",
+   "tests": [
+    "src/lib/strava/server.test.ts",
+    "src/lib/strava/security.test.ts",
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/build/Chromium E2E; see docs/VERIFICATION.md",
+   "evidence_note": "OAuth, encrypted credentials, guarded rotation, transient isolated activities, explicit publication with dedup/reconciliation, disconnect and revocation webhook implemented and tested locally. Actual D1, secrets, subscription and real account OAuth/publication are not configured or verified.",
+   "notes": "OAuth, encrypted credentials, guarded rotation, transient isolated activities, explicit publication with dedup/reconciliation, disconnect and revocation webhook implemented and tested locally. Actual D1, secrets, subscription and real account OAuth/publication are not configured or verified.",
+   "passes": true,
+   "launch_blocker": true
+  },
+  {
+   "id": "FEAT-032",
+   "name": "Privacidad y ayuda para uso local y Strava",
+   "description": "User-facing bilingual privacy/help, consent boundaries and activation guide. Support route points at project repository; public launch and Strava operator review pending.",
+   "status": "partial",
+   "progress_pct": 95,
+   "implemented_in": "src/pages/privacidad.astro, docs/STRAVA.md",
+   "tests": [
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/build/Chromium E2E; see docs/VERIFICATION.md",
+   "evidence_note": "User-facing bilingual privacy/help, consent boundaries and activation guide. Support route points at project repository; public launch and Strava operator review pending.",
+   "notes": "User-facing bilingual privacy/help, consent boundaries and activation guide. Support route points at project repository; public launch and Strava operator review pending.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-033",
+   "name": "Validación y publicación de la nueva versión",
+   "description": "Local unit/type/build/Chromium E2E evidence available. This branch has not been deployed; Safari/iPhone, configured Cloudflare D1 and real Strava account acceptance remain pending.",
+   "status": "partial",
+   "progress_pct": 90,
+   "implemented_in": "docs/VERIFICATION.md, .github/workflows/deploy.yml",
+   "tests": [
+    "tests/e2e/reliability.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/build/Chromium E2E; see docs/VERIFICATION.md",
+   "evidence_note": "Local 722 unit +10 E2E/type/build preflight passed; new release deployed at requested public domain, 11 routes and Chromium smoke passed. Physical Safari/iPhone and real Strava/D1 acceptance remain unverified.",
+   "notes": "Local 722 unit +10 E2E/type/build preflight passed; new release deployed at requested public domain, 11 routes and Chromium smoke passed. Physical Safari/iPhone and real Strava/D1 acceptance remain unverified.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-034",
+   "name": "Onboarding de entrenamiento y programa semanal editable",
+   "description": "Optional onboarding (goal, level, days per week, session length, equipment) persists training preferences in meta 'training-profile' and builds a Monday-based weekly program in the 'programs' store, editable per day and with adherence computed against saved sessions. No medical fields, no prescribed loads.",
+   "status": "partial",
+   "progress_pct": 90,
+   "implemented_in": "src/lib/domain/training-plan.ts, src/lib/store/plan.ts, src/components/TrainingApp.svelte, src/lib/store/validate.ts",
+   "tests": [
+    "src/lib/domain/training-plan.test.ts",
+    "src/lib/backup.test.ts",
+    "tests/e2e/plan.spec.ts",
+    "src/lib/domain/privacy-boundary.test.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + Chromium E2E",
+   "evidence_note": "Unit tests cover validation, equipment-aware rotation, Monday dates, adherence and day edits; E2E covers onboarding, day edit persistence, starting the planned day, home next-session card and 390px layout. Owner sustained-use and Safari/iPhone/Android review remain pending.",
+   "notes": "Code scope complete and locally verified; the Wave 1 gate still requires owner acceptance and manual mobile review.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-035",
+   "name": "Registro local de habilidades fuera del catálogo (equilibrio de pino libre)",
+   "description": "Off-catalogue skills are stored as local marks in meta 'skill-measures' instead of fake exercises; 0.1-3600 s, strict validation, best/latest/average trend. Included in the encrypted full backup and excluded from the health interchange file, Xavier, Strava and leaderboards.",
+   "status": "partial",
+   "progress_pct": 90,
+   "implemented_in": "src/lib/domain/skill-measures.ts, src/lib/store/plan.ts, src/lib/store/validate.ts, src/components/TrainingApp.svelte",
+   "tests": [
+    "src/lib/domain/skill-measures.test.ts",
+    "src/lib/backup.test.ts",
+    "tests/e2e/plan.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + Chromium E2E",
+   "evidence_note": "Unit tests cover validation, ordering, cap and trend; backup round-trip test proves profile, program and marks survive restore; E2E logs a mark and confirms it persists after reload. Real-device handstand practice remains a user acceptance item.",
+   "notes": "Data model and UI complete; user must still exercise the flow on a real device.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-036",
+   "name": "Perfil comunitario independiente del perfil de salud",
+   "description": "A pseudonym-only community identity in its own IndexedDB database (biohuman-community-v1, ids com_*), with discoverability and invitations off by default, no key linking it to the health subject, local blocks and a local report queue with strict rejection of contact details.",
+   "status": "partial",
+   "progress_pct": 75,
+   "implemented_in": "src/lib/domain/community.ts, src/lib/store/community.ts, src/components/CommunityPanel.svelte, src/pages/comunidad.astro",
+   "tests": [
+    "src/lib/domain/community.test.ts",
+    "src/lib/store/community.test.ts",
+    "src/lib/domain/community-boundary.test.ts",
+    "tests/e2e/community.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + Chromium E2E",
+   "evidence_note": "19 domain tests cover alias validation (email/phone/URL/coordinates rejected), private defaults, unknown-field rejection, blocks and reports; 6 store tests prove the community database is separate and that erasing it leaves sessions intact; the boundary guard forbids any outbound call or health import; E2E creates the profile, verifies the projection text and erases the layer.",
+   "notes": "Identity, moderation records and privacy defaults are implemented and local. Transport, a moderation channel, group membership and alias rotation remain future waves; the report queue has no recipient by design.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-037",
+   "name": "Actividades de grupo por invitación con allowlist, caducidad y lugar aproximado",
+   "description": "Invitation-only group activities with explicit time zone, coarse location (city/area/venue, no addresses or coordinates), capacity, per-activity and per-invitation field allowlists, 1-90 day expiry, revocation, RSVP with capacity enforcement and cancellation that keeps responses as a record.",
+   "status": "partial",
+   "progress_pct": 70,
+   "implemented_in": "src/lib/domain/group-activities.ts, src/lib/store/community.ts, src/components/CommunityPanel.svelte, src/pages/comunidad.astro",
+   "tests": [
+    "src/lib/domain/group-activities.test.ts",
+    "src/lib/store/community.test.ts",
+    "tests/e2e/community.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + Chromium E2E",
+   "evidence_note": "25 domain tests cover DST-correct wall time conversion (including a skipped spring hour), public-audience rejection, allowlist subsetting, invitation expiry/revocation, projection nulls and RSVP capacity; E2E covers create, address rejection, invite, revoke, RSVP, reload persistence and cancellation with zero outbound requests.",
+   "notes": "Local design and UI complete. No Edge Mesh adapter, no group perimeter, no leaderboard and no public audience: each is gated behind Wave 3/4 abuse controls.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "id": "FEAT-038",
+   "name": "Auditoria de @swal/ui y capa compartida de componentes",
+   "description": "Measured audit of real @swal/ui adoption (per file, per primitive) and a shared local layer on top of the primitives: Panel (Card), Status (alert/status), EmptyState, Field (aria-describedby wiring for native controls) and ConfirmDialog (Modal).",
+   "status": "implemented",
+   "progress_pct": 100,
+   "implemented_in": "docs/SWAL_UI_AUDIT.md, src/components/ui/Panel.svelte, src/components/ui/Status.svelte, src/components/ui/EmptyState.svelte, src/components/ui/Field.svelte, src/components/ui/ConfirmDialog.svelte, src/components/CommunityPanel.svelte",
+   "tests": [
+    "src/lib/domain/community-boundary.test.ts",
+    "tests/e2e/community.spec.ts"
+   ],
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + Chromium E2E",
+   "evidence_note": "Audit counts every native control and panel class in the Svelte sources (22 button, 50 input, 25 select, 5 textarea, 46 panel). The new layer is exercised by the community screen; E2E asserts labels, roles, error announcements, mobile width and zero page errors.",
+   "notes": "Migration of 46 TrainingApp panels, the three native confirm() call sites and the local shell is planned in increments I2-I5 and deliberately not started while the owner is still accepting the Wave 1 training flow. 2026-12-18 (F1): Migración completa de TrainingApp.svelte y adopción de 4 vistas móviles planificada en F4. 2026-12-18 (F4): TrainingApp.svelte migrado a Panel/ConfirmDialog (0 window.confirm), fallback data-theme='light' absorbido y contraste dark mode verificado.",
+   "passes": true,
+   "launch_blocker": false
+  },
+  {
+   "status": "partial",
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + boundary scan; see docs/VERIFICATION.md Round 5",
+   "passes": false,
+   "launch_blocker": false,
+   "id": "FEAT-039",
+   "name": "Consentimiento de metricas compartidas con compuerta de transporte apagada",
+   "description": "Closed metric catalogue (handstand-best-seconds 0.1-3600 s, sessions-this-week 0-50, plan-adherence-pct 0-100), consent record with self/invited/group audience (public rejected); invited/group audiences require an opaque audienceId, window 1-90 days revalidated on read, revocation, own database biohuman-sharing-v1. No Edge Mesh adapter, no views, no membership validation, no transport, no real data published.",
+   "progress_pct": 60,
+   "implemented_in": "src/lib/domain/sharing.ts, src/lib/store/sharing.ts, docs/plans/wave3-threat-model.md, docs/plans/product-waves.md",
+   "tests": [
+    "src/lib/domain/sharing.test.ts",
+    "src/lib/store/sharing.test.ts",
+    "src/lib/domain/sharing-boundary.test.ts"
+   ],
+   "evidence_note": "Audience target validation and projection remain local; no group membership is verified. 15 domain tests, 7 store tests and an 8-test boundary scan prove: no health import, no fetch/WebSocket/RTCPeerConnection, no @swal/edge-mesh import, a transport gate, and no outbound consumer. Pending: @swal/edge-mesh@0.1.1 install, identity/membership validation, adapter, views and human privacy review.",
+   "notes": "Local half of Wave 3. Publication is off by default and there is no code path that connects."
+  },
+  {
+   "status": "partial",
+   "last_tested": "2026-11-03",
+   "verified_by": "Local unit/integration + boundary scan; see docs/VERIFICATION.md Round 5",
+   "passes": false,
+   "launch_blocker": false,
+   "id": "FEAT-040",
+   "name": "Clasificacion local por metrica de reto con alias seudonimo y retirada",
+   "description": "Local leaderboard model: a row requires group consent (invited consent refused), includes an opaque audienceId, one allowlisted metric and a pseudonym; visibleEntries() scopes to that audience and re-checks live consent. This does not prove group membership, connect peers or provide a public ranking.",
+   "progress_pct": 45,
+   "implemented_in": "src/lib/domain/leaderboard.ts, src/lib/store/sharing.ts",
+   "tests": [
+    "src/lib/domain/leaderboard.test.ts",
+    "src/lib/store/sharing.test.ts",
+    "src/lib/domain/sharing-boundary.test.ts"
+   ],
+   "evidence_note": "11 domain tests cover group-only consent, audience-scoped rows, projection-sourced values, unknown-key rejection, bounds, hiding/showing, ordering, limit and retirement on revocation/expiry. Pending: independently verified membership, /liderazgo view, Edge Mesh adapter and abuse controls for public rankings.",
+   "notes": "Model and store only; no view ships before the adapter, so nothing looks functional."
+  },
+  {
+   "id": "FEAT-041",
+   "name": "Soporte unificado de ejercicios custom:<slug> en catálogo, rutinas y sesión activa",
+   "category": "core",
+   "phase": "F2",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [],
+   "implemented_in": [
+    "src/lib/session.ts",
+    "src/lib/model/catalogue.ts",
+    "src/lib/store/validate.ts",
+    "src/lib/store/app.ts",
+    "src/lib/biohuman-agent/custom-session.test.ts"
+   ],
+   "acceptance_criteria": [
+    "session.ts resuelve referencias con exByRef() de model/catalogue.ts incluyendo customExercises cargados de biohuman-v1.",
+    "Se puede crear una rutina con custom:<slug>, iniciar sesión, registrar series y finalizar sin error offline.",
+    "Tests unitarios e integración en verde."
+   ]
+  },
+  {
+   "id": "FEAT-042",
+   "name": "ActionRegistry portable (Tool-First Domain + Motor de Propuestas, Diff y Undo)",
+   "category": "agentic-core",
+   "phase": "F2",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/types.ts",
+    "src/lib/agent-kit/safety.ts",
+    "src/lib/agent-kit/proposals.ts",
+    "src/lib/agent-kit/registry.ts",
+    "src/lib/agent-kit/boundary.test.ts",
+    "src/lib/agent-kit/registry.test.ts",
+    "src/lib/biohuman-agent/actions.ts",
+    "src/lib/biohuman-agent/store-adapter.ts"
+   ],
+   "acceptance_criteria": [
+    "Todas las operaciones de BioHuman registradas con JSON Schema, nivel de riesgo (read|propose|write) y undo.",
+    "Cero dependencias de Svelte o entidades fitness dentro de src/lib/agent-kit/.",
+    "Cola pendingProposals y AuditLog persistidos en biohuman-v1."
+   ]
+  },
+  {
+   "id": "FEAT-043",
+   "name": "Contrato JSON biohuman/agent-plan-v1 con validador estricto y reporte de auto-reparación",
+   "category": "agentic-core",
+   "phase": "F2",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/biohuman-agent/types.ts",
+    "src/lib/biohuman-agent/agent-plan.ts",
+    "src/lib/biohuman-agent/agent-plan.test.ts"
+   ],
+   "acceptance_criteria": [
+    "Rechaza payloads con prototype pollution, claves desconocidas, campos médicos o wg:* inexistentes.",
+    "Devuelve sugerencias difusas para slugs inválidos para habilitar 1 ronda de reparación del agente.",
+    "Suite de payloads hostiles pasa al 100%."
+   ]
+  },
+  {
+   "id": "FEAT-044",
+   "name": "Artefactos estáticos de descubrimiento de agentes (/agent-rules.md, /llms.txt, /exercises-index.json)",
+   "category": "agentic-core",
+   "phase": "F2",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "scripts/generate-agent-artifacts.mjs",
+    "public/exercises-index.json",
+    "public/agent-rules.md",
+    "public/llms.txt",
+    "public/schemas/agent-plan-v1.schema.json",
+    "src/lib/biohuman-agent/artifacts.test.ts"
+   ],
+   "acceptance_criteria": [
+    "Build genera /exercises-index.json compacto (~30 KB) desde src/data/exercises.json con los 302 slugs exactos.",
+    "/agent-rules.md y /llms.txt se derivan del contrato real y pasan verificación de sincronía en CI local."
+   ]
+  },
+  {
+   "id": "FEAT-045",
+   "name": "CapabilityRouter de IA local en GPU (WebGPU/WebLLM Worker 4 niveles estilo Shelf)",
+   "category": "local-ai",
+   "phase": "F3",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/runtime/types.ts",
+    "src/lib/agent-kit/runtime/presets.ts",
+    "src/lib/agent-kit/runtime/worker-protocol.ts",
+    "src/lib/agent-kit/runtime/webllm.worker.ts",
+    "src/lib/agent-kit/runtime/webllm-client.ts",
+    "src/lib/agent-kit/runtime/capability-router.ts",
+    "src/lib/agent-kit/runtime/capability-router.test.ts",
+    "src/lib/biohuman-agent/deterministic-intent.ts",
+    "src/lib/biohuman-agent/runtime.ts",
+    "src/lib/biohuman-agent/runtime.test.ts",
+    "astro.config.mjs"
+   ],
+   "acceptance_criteria": [
+    "Detecta WebGPU, adaptador, límites de memoria y Built-in AI sin bloquear el render inicial.",
+    "Cero descarga automática de modelos; opt-in explícito con progreso, cancelación y borrado de caché.",
+    "Recuperación limpia ante device-lost y descarga de VRAM al ocultar pestaña; Tier 1 determinista siempre operativo offline."
+   ]
+  },
+  {
+   "id": "FEAT-046",
+   "name": "Centro de Agentes (/agente) + Exportación/Importación JSON de rutinas y contexto seguro",
+   "category": "agentic-ui",
+   "phase": "F4",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/pages/agente.astro",
+    "src/components/agent/AgentSettingsPanel.svelte",
+    "src/components/agent/ProposalDiffCard.svelte",
+    "src/components/agent/RoutineExportButton.svelte",
+    "src/lib/biohuman-agent/ui-helpers.ts",
+    "tests/e2e/agentic-flow.spec.ts"
+   ],
+   "acceptance_criteria": [
+    "Botón 1-clic para copiar Prompt + Reglas y exportar contexto seguro (sin PII ni datos Strava).",
+    "Pegar/subir JSON muestra diff visual antes de guardar, con manejo explícito de colisión de IDs.",
+    "Botón Exportar JSON en /rutinas."
+   ]
+  },
+  {
+   "id": "FEAT-047",
+   "name": "Rediseño móvil-first 100% Agentic (4 vistas + AgentBar + modo manos libres + contraste dark mode)",
+   "category": "ui-redesign",
+   "phase": "F4",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g"
+   ],
+   "implemented_in": [
+    "src/components/agent/AgentBar.svelte",
+    "src/components/agent/TodayAgenticView.svelte",
+    "src/lib/shell/AppShell.svelte",
+    "src/lib/shell/TabBar.svelte",
+    "src/layouts/Layout.astro",
+    "tests/e2e/agentic-flow.spec.ts"
+   ],
+   "acceptance_criteria": [
+    "Navegación limpia en 4 destinos (Hoy, Entrenar, Plan, Agente) sobre @swal/ui Bone.",
+    "AgentBar funcional por texto y voz en Hoy y Entrenar disparando acciones del ActionRegistry.",
+    "Contraste >= 4.5:1 en modo oscuro (fix ghost buttons) y 0 overflow horizontal en 390x844."
+   ]
+  },
+  {
+   "id": "FEAT-048",
+   "name": "Registro opcional (identidad SWAL / Passkeys) sin degradar modo local-only",
+   "category": "auth-optional",
+   "phase": "F5",
+   "priority": "P1",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/auth/types.ts",
+    "src/lib/agent-kit/auth/pkce.ts",
+    "src/lib/agent-kit/auth/e2ee-boundary.ts",
+    "src/lib/biohuman-agent/mcp-client.ts",
+    "src/components/agent/McpConnectionsCard.svelte",
+    "migrations/mcp-0001.sql"
+   ],
+   "acceptance_criteria": [
+    "La app opera 100% sin cuenta; el registro es opt-in desde /agente o /ajustes.",
+    "Autenticación con Passkeys/OAuth 2.1 PKCE y desvinculación limpia sin perder datos locales."
+   ]
+  },
+  {
+   "id": "FEAT-049",
+   "name": "Servidor MCP remoto/local (Streamable HTTP + OAuth 2.1 PKCE + multi-conexión + auditoría)",
+   "category": "mcp",
+   "phase": "F5",
+   "priority": "P1",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/mcp/types.ts",
+    "src/lib/agent-kit/mcp/memory-store.ts",
+    "src/lib/agent-kit/mcp/server.ts",
+    "src/lib/agent-kit/mcp/mcp-server.test.ts",
+    "workers/mcp/wrangler.toml",
+    "workers/mcp/d1-store.ts",
+    "workers/mcp/index.ts",
+    "migrations/mcp-0001.sql"
+   ],
+   "acceptance_criteria": [
+    "Catálogo MCP derivado automáticamente del ActionRegistry (paridad 100% con UI).",
+    "Grants separados de conexiones: múltiples agentes simultáneos con revocación individual.",
+    "Rate limiting fail-closed en emisión de credenciales y escrituras; auditoría consultable por usuario."
+   ]
+  },
+  {
+   "id": "FEAT-050",
+   "name": "Extracción del paquete compartido @swal/agent-kit (Apache-2.0) y guía de adopción multi-app",
+   "category": "ecosystem",
+   "phase": "F5",
+   "priority": "P1",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "scripts/extract-swal-agent-kit.mjs",
+    "packages/swal-agent-kit/",
+    "packages/swal-agent-kit/examples/shelf-adapter.example.ts",
+    "src/lib/agent-kit/boundary.test.ts",
+    "src/lib/agent-kit/portability-shelf.test.ts"
+   ],
+   "acceptance_criteria": [
+    "Paquete instalable por git SHA o npm con 0 dependencias a BioHuman.",
+    "Demo/test de integración probado en al menos un segundo consumer del ecosistema (ej. Shelf)."
+   ]
+  },
+  {
+   "id": "FEAT-051",
+   "name": "GPU Lease Exclusivo (ADR-005) para arbitrar VRAM entre WebLLM, Whisper, Kokoro y MediaPipe",
+   "category": "local-ai",
+   "phase": "F6",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/runtime/gpu-lease.ts",
+    "src/lib/agent-kit/runtime/capability-router.ts",
+    "src/lib/agent-kit/voice/voice-byok-lease.test.ts"
+   ]
+  },
+  {
+   "id": "FEAT-052",
+   "name": "Conector OpenCode Go / BYOK OpenAI-compatible (Tier 0.5) con fast-path Tier 1 de 0 tokens y proxy CORS stateless",
+   "category": "agentic-core",
+   "phase": "F6",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/runtime/providers/types.ts",
+    "src/lib/agent-kit/runtime/providers/openai-compatible.ts",
+    "src/lib/biohuman-agent/provider-config.ts",
+    "src/components/agent/ProviderVoicePanel.svelte",
+    "workers/mcp/byok-proxy.ts"
+   ]
+  },
+  {
+   "id": "FEAT-053",
+   "name": "Notas de voz bidireccionales (STT Web Speech + MediaRecorder/BYOK/Whisper + TTS SpeechSynthesis/Kokoro con cooldown)",
+   "category": "agentic-ui",
+   "phase": "F6",
+   "priority": "P0",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g",
+    "worldexams"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/voice/types.ts",
+    "src/lib/agent-kit/voice/stt.ts",
+    "src/lib/agent-kit/voice/tts.ts",
+    "src/lib/agent-kit/voice/whisper.worker.ts",
+    "src/lib/agent-kit/voice/kokoro.worker.ts",
+    "src/components/agent/AgentBar.svelte",
+    "src/components/agent/ProviderVoicePanel.svelte"
+   ]
+  },
+  {
+   "id": "FEAT-054",
+   "name": "Captura en Cámara + MediaPipe Pose 3D (worldLandmarks) + Keyframes automáticos + Blur facial local",
+   "category": "vision-biomechanics",
+   "phase": "F7",
+   "priority": "P1",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "gara-g"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/vision/types.ts",
+    "src/lib/agent-kit/vision/biomechanics.ts",
+    "src/lib/agent-kit/vision/keyframe-machine.ts",
+    "src/lib/agent-kit/vision/privacy-canvas.ts",
+    "src/lib/agent-kit/vision/mediapipe-loader.ts",
+    "src/lib/agent-kit/vision/vision.test.ts",
+    "src/pages/postura.astro",
+    "src/components/agent/CameraPostureLab.svelte",
+    "tests/e2e/posture-lab.spec.ts",
+    "astro.config.mjs"
+   ]
+  },
+  {
+   "id": "FEAT-055",
+   "name": "Pipeline Vision LLM (análisis técnico motor -> ProposalDiffCard) + Exportar collage técnico PNG 1-clic",
+   "category": "vision-biomechanics",
+   "phase": "F8",
+   "priority": "P1",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [
+    "shelf",
+    "fize",
+    "gara-g"
+   ],
+   "implemented_in": [
+    "src/lib/agent-kit/vision/vision-coach.ts",
+    "src/lib/agent-kit/vision/collage-exporter.ts",
+    "src/lib/agent-kit/vision/vision-coach.test.ts",
+    "src/lib/biohuman-agent/posture-coach.ts",
+    "src/lib/biohuman-agent/posture-coach.test.ts",
+    "src/components/agent/CameraPostureLab.svelte",
+    "tests/e2e/posture-coach-diary.spec.ts"
+   ]
+  },
+  {
+   "id": "FEAT-056",
+   "name": "Diario postural local cifrado (snapshots de ángulos 3D cada 2–4 semanas en @swal/vault)",
+   "category": "vision-biomechanics",
+   "phase": "F8",
+   "priority": "P1",
+   "status": "implemented",
+   "passes": true,
+   "progress_pct": 100,
+   "portable_to": [],
+   "implemented_in": [
+    "src/lib/agent-kit/vision/posture-diary.ts",
+    "src/lib/agent-kit/auth/e2ee-boundary.ts",
+    "src/lib/biohuman-agent/posture-diary-store.ts",
+    "src/components/agent/PostureDiaryPanel.svelte",
+    "src/lib/store/validate.ts",
+    "tests/e2e/posture-coach-diary.spec.ts"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+export const prerender = true;
+---
+<Layout title="BioHuman · Privacidad">
+  <main id="main" style="max-width:760px;margin:auto;padding:2rem">
+    <a href="/">← BioHuman</a><h1>Privacidad y ayuda / Privacy and help</h1>
+    <h2>Tus entrenamientos / Your training</h2>
+    <p>Las rutinas, sesiones, metas, pesajes y ajustes se guardan en este navegador. No se envían automáticamente a un servidor. IndexedDB no está cifrado en reposo: quien tenga acceso a tu perfil del navegador puede acceder a estos datos. Borrar los datos del sitio elimina el registro local.</p>
+    <p>Routines, sessions, goals, weigh-ins and settings stay in this browser. They are not automatically uploaded. IndexedDB is not encrypted at rest. Anyone with access to your browser profile may access these records; clearing site data deletes them.</p>
+    <h2>Copias / Backups</h2>
+    <p>Las copias completas se cifran en tu dispositivo con la contraseña elegida. Esa contraseña no se guarda ni se envía. Conserva el archivo y la contraseña: no podemos recuperarlos. El intercambio con OrionHealth es un archivo separado, sin cifrar y con menos campos.</p>
+    <p>Full backups are encrypted on your device with your chosen password, which is neither saved nor sent. Keep both file and password; we cannot recover them. OrionHealth interchange is a separate unencrypted file with fewer fields.</p>
+    <h2>Strava opcional / Optional Strava connection</h2>
+    <p>Al conectar autorizas al servidor de BioHuman a consultar las actividades permitidas de tu cuenta. Los tokens se cifran en el servidor. Las actividades solo se muestran a la cuenta conectada y se mantienen en memoria durante un máximo de 24 horas; no se incluyen en copias, estadísticas ni IA. Abrir la vista y actualizar consultan Strava por Internet. Autorizar actividades privadas o publicar requiere permisos adicionales.</p>
+    <p>Connecting authorizes the BioHuman server to read permitted activities from your account. Tokens are encrypted server-side. Activities are shown only to the connected account, kept in memory for at most 24 hours and excluded from backups, statistics and AI. Opening or refreshing the view contacts Strava. Private activities and publication require additional grants.</p>
+    <p>Solo se publica después de revisar y confirmar una sesión. Se envían nombre, fecha, duración y la descripción mostrada. La privacidad de la actividad sigue tus ajustes de Strava. «Desconectar y eliminar datos de Strava» borra credenciales y metadatos del servidor y vacía la vista; los entrenamientos creados en BioHuman permanecen en el dispositivo. Si Strava no responde, revoca también el permiso en sus ajustes. Las revocaciones notificadas por Strava eliminan las credenciales del servidor; otras pestañas borran la vista en su próxima petición o al caducar su memoria.</p>
+    <p>Publication requires preview and confirmation. It sends the shown name, date, duration and description; activity privacy follows your Strava settings. Disconnect deletes server credentials and metadata and clears the view. Your own BioHuman training remains local. If Strava is unavailable, also revoke access in Strava settings. Reported revocations remove server credentials; other tabs clear the view on their next request or memory expiry.</p>
+    <p><a href="https://www.strava.com/settings/apps" rel="noopener noreferrer">Permisos de Strava / Strava permissions</a> · <a href="https://www.strava.com/legal/privacy" rel="noopener noreferrer">Privacidad de Strava / Strava privacy</a></p>
+    <h2>Ayuda / Help</h2>
+    <p>Para soporte utiliza <a href="https://github.com/iberi22/biohuman/issues">el repositorio de BioHuman</a>. No adjuntes contraseñas, credenciales ni archivos con datos personales a una incidencia. Las calorías son estimaciones MET y las sugerencias de progresión no constituyen una evaluación técnica personalizada.</p>
+    <p>Use the BioHuman repository for support. Never attach passwords, credentials or personal health files to an issue. Calories are MET estimates; progression suggestions are not a personalized technique assessment.</p>
+  </main>
+</Layout>

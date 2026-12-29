@@ -1,0 +1,6 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TrainingApp from '../components/TrainingApp.svelte';
+export const prerender = true;
+---
+<Layout title="BioHuman"><TrainingApp page="exchange" client:load /></Layout>

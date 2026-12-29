@@ -1,0 +1,16 @@
+# BioHuman (SWAL Ecosystem)
+
+> Local-first, offline-capable strength and calisthenics training PWA.
+> Built with Astro 7, Svelte 5, @swal/ui (Bone), and @swal/agent-kit.
+
+## Agent Integration Resources
+
+- [Agent Routine Rules (biohuman/agent-plan-v1)](https://biohuman.swal.network/agent-rules.md): Canonical instructions and strict validation rules for generating importable workout routines and weekly programs.
+- [Exercise Catalogue Index (302 official slugs)](https://biohuman.swal.network/exercises-index.json): Compact JSON index of all `wg:<slug>` exercises with Spanish/English names, muscle groups, equipment, and modality.
+- [Agent Center UI](https://biohuman.swal.network/agente): User-facing import/export, diff preview, local WebGPU AI settings, and optional MCP connection management.
+
+## Boundaries
+
+- Local-first: User workout data lives in browser IndexedDB by default.
+- No medical claims or clinical fields allowed in agent payloads.
+- Remote MCP endpoint (`/mcp`, OAuth 2.1 PKCE) is opt-in only for registered users (Phase 5).

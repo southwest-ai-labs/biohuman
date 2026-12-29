@@ -1,0 +1,25 @@
+# BioHuman Optional MCP & Auth Worker (Isolated from biohuman root PWA)
+# Keeps root wrangler.toml 100% binding-free and offline-first (src/wrangler.test.ts remains intact).
+# Provision dedicated D1 before deploying:
+#   npx wrangler d1 create biohuman-mcp
+#   npx wrangler d1 execute biohuman-mcp --file=../../migrations/mcp-0001.sql --remote
+
+name = "biohuman-mcp"
+main = "index.ts"
+compatibility_date = "2026-09-04"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+
+# Uncomment custom domain and set database_id after provisioning biohuman-mcp D1:
+# routes = [{ pattern = "mcp.biohuman.swal.network", custom_domain = true }]
+#
+# [[d1_databases]]
+# binding = "MCP_DB"
+# database_name = "biohuman-mcp"
+# database_id = "REPLACE_WITH_DEDICATED_BIOHUMAN_MCP_D1_ID"
+
+[vars]
+SWAL_IDP_URL = "https://id.swal.network"
+MCP_RESOURCE_URL = "https://mcp.biohuman.swal.network/mcp"
+# Secret (wrangler secret put): SWAL_INTROSPECT_KEY
